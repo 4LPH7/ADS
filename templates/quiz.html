@@ -1,0 +1,43 @@
+<!-- quiz.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4>{{ quiz_title }}</h4>
+                <div class="d-flex justify-content-between">
+                    <span>Question {{ q_number }} of {{ total }}</span>
+                    <a href="{{ url_for('quit_quiz') }}" class="text-white">Quit</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="lead">{{ question_text | safe }}</p>
+                <form method="POST">
+                    <div class="list-group">
+                        {% for option in options %}
+                        <label class="list-group-item">
+                            <input class="form-check-input me-1" type="{{ 'checkbox' if is_multi else 'radio' }}" name="option" value="{{ option }}" required>
+                            {{ option }}
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                    <!-- ### NEW: Button Group for Previous/Submit ### -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <div>
+                            <!-- Show previous button only if not the first question -->
+                            {% if q_number > 1 %}
+                                <a href="{{ url_for('quiz_previous') }}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Previous
+                                </a>
+                            {% endif %}
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Answer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

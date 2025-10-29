@@ -1,0 +1,47 @@
+<!-- results.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+    <h2>Quiz Complete!</h2>
+    <p class="display-4">Your Score: {{ final_score }} / {{ total_questions }}</p>
+    
+    <div class="mt-4">
+        <a href="{{ url_for('home') }}" class="btn btn-primary">Play Another Quiz</a>
+        <a href="{{ url_for('leaderboard') }}" class="btn btn-info">View Leaderboard</a>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<!-- ### NEW: Detailed review section with explanations ### -->
+<h3 class="text-center mb-4">Quiz Review</h3>
+{% for item in review %}
+<div class="card mb-3 {% if item.is_correct %}border-success{% else %}border-danger{% endif %}">
+    <div class="card-header {% if item.is_correct %}bg-success-subtle{% else %}bg-danger-subtle{% endif %}">
+        <strong>Question {{ loop.index }}:</strong>
+        <p class="mb-0">{{ item.question | safe }}</p>
+    </div>
+    <div class="card-body">
+        <ul class="list-unstyled">
+            <li><strong>Your Answer:</strong> 
+                <span class="{% if item.is_correct %}text-success{% else %}text-danger{% endif %}">
+                    {{ (item.user_answer | join(', ')) if item.user_answer is iterable and not item.user_answer is string else item.user_answer }}
+                </span>
+            </li>
+            {% if not item.is_correct %}
+            <li><strong>Correct Answer:</strong> 
+                <span class="text-success">
+                    {{ (item.correct_answer | join(', ')) if item.correct_answer is iterable and not item.correct_answer is string else item.correct_answer }}
+                </span>
+            </li>
+            {% endif %}
+            <li class="mt-3">
+                <div class="alert alert-info">
+                    <strong>Explanation:</strong> {{ item.explanation }}
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
